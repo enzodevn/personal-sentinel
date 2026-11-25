@@ -97,6 +97,10 @@ the configured age limit. Alerts use the same age retention and are capped at
 choose another local path. `--sigma-rules` accepts a local YAML file or folder;
 Sentinel does not download rules.
 
+`status` shows a system snapshot. Its Security Engine row indicates when local
+detection runs. Each `monitor` cycle, including `--once`, evaluates the default
+rules and any Sigma rules provided for that run.
+
 Application-health logs are written as JSON lines to `logs/sentinel.log` in the
 current directory. Set `SENTINEL_LOG_DIR` to choose a different local directory.
 Process command lines are held in the in-memory model but are not printed or
