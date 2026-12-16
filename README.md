@@ -85,6 +85,7 @@ sentinel monitor --interval 5
 sentinel monitor --sigma-rules .\rules
 sentinel events --limit 20
 sentinel alerts --limit 20
+sentinel dashboard
 ```
 
 `monitor` runs in the foreground until Ctrl+C. `--once` performs one collection
@@ -105,6 +106,31 @@ Application-health logs are written as JSON lines to `logs/sentinel.log` in the
 current directory. Set `SENTINEL_LOG_DIR` to choose a different local directory.
 Process command lines are held in the in-memory model but are not printed or
 logged by V0.1 because arguments can contain credentials.
+
+### Local dashboard
+
+Run `sentinel monitor` in one terminal and `sentinel dashboard` in another from
+the same project directory. Open `http://127.0.0.1:8766/` in your browser. If you
+use a custom database, pass the same `--database` path to both commands. Use
+`--port` to select another loopback port and Ctrl+C to stop the dashboard.
+
+The panel displays retained event counts, twelve hourly activity buckets, recent
+alerts with risk scores and event-source checkpoints. The Host health panel
+samples CPU, memory and system-disk usage independently of the monitor and
+database. The dashboard refreshes every five seconds while its tab is visible.
+Use Auto-refresh to pause automatic updates or Refresh data to request a sample.
+Checkpoints indicate a previous successful read, which may precede a permission or
+channel change.
+
+Expand a recent alert to see its criteria, severity, confidence, evidence source
+types and review guidance. Alert details include up to eight evidence summaries
+and five recommendations.
+
+`GET /api/v1/snapshot` returns the same reduced view as versioned JSON. It contains
+live host metrics, aggregates and the latest ten alert summaries. The dashboard
+reads SQLite without creating, migrating or updating the database. The endpoint is intended for
+same-origin use within the local dashboard and includes no raw event payloads,
+process identifiers, network endpoints or host identifiers.
 
 ### How to read the data
 

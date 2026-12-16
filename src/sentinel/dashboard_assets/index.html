@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personal Sentinel</title>
+  <link rel="stylesheet" href="/dashboard.css">
+  <script src="/dashboard.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#overview">Skip to dashboard</a>
+  <aside class="sidebar">
+    <a class="brand" href="#overview">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>Personal Sentinel<small>Monitoring console</small></span>
+    </a>
+    <nav aria-label="Dashboard">
+      <a href="#overview"><span aria-hidden="true">◈</span> Overview</a>
+      <a href="#alerts"><span aria-hidden="true">◎</span> Alerts</a>
+      <a href="#sources"><span aria-hidden="true">▤</span> Event sources</a>
+    </nav>
+    <p class="local"><span></span> Local workspace</p>
+  </aside>
+  <main id="overview">
+    <header>
+      <div>
+        <h1>System overview</h1>
+        <p>Review local activity and detection findings.</p>
+      </div>
+      <div class="refresh-controls">
+        <label><input id="auto-refresh" type="checkbox" checked> Auto-refresh</label>
+        <button id="refresh" type="button">Refresh data</button>
+      </div>
+    </header>
+    <div class="connection">
+      <span id="connection" role="status">Loading telemetry…</span>
+      <span id="updated"></span>
+    </div>
+
+    <section class="panel health" aria-labelledby="health-title">
+      <div class="section-title">
+        <h2 id="health-title">Host health</h2>
+        <span id="sampled-at">Waiting for sample.</span>
+      </div>
+      <div class="health-metrics">
+        <div>
+          <label for="cpu-load">CPU</label><strong id="cpu-value">—</strong>
+          <meter id="cpu-load" min="0" max="100" hidden></meter>
+        </div>
+        <div>
+          <label for="memory-load">Memory</label><strong id="memory-value">—</strong>
+          <meter id="memory-load" min="0" max="100" hidden></meter>
+        </div>
+        <div>
+          <label for="disk-load">System disk</label><strong id="disk-value">—</strong>
+          <meter id="disk-load" min="0" max="100" hidden></meter>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Retained telemetry">
+      <div><p>Retained events</p><strong id="total">—</strong></div>
+      <div><p>Process events</p><strong id="process">—</strong></div>
+      <div><p>Network events</p><strong id="network">—</strong></div>
+      <div><p>Detection alerts</p><strong id="alert-total">—</strong></div>
+    </section>
+
+    <section class="panel activity" aria-labelledby="activity-title">
+      <div class="section-title">
+        <h2 id="activity-title">Event activity</h2>
+        <span>Last 12 hours · Local time</span>
+      </div>
+      <p id="activity-empty" class="empty">Waiting for data.</p>
+      <canvas id="trend" role="img" aria-label="Hourly event counts" hidden></canvas>
+    </section>
+
+    <div class="details">
+      <section id="alerts" class="panel" aria-labelledby="alerts-title">
+        <div class="section-title"><h2 id="alerts-title">Recent alerts</h2><span>Up to 10 findings</span></div>
+        <p id="alerts-empty" class="empty">Waiting for data.</p>
+        <ul id="alert-list" class="items" hidden></ul>
+      </section>
+      <section id="sources" class="panel" aria-labelledby="sources-title">
+        <div class="section-title"><h2 id="sources-title">Event sources</h2></div>
+        <p id="sources-empty" class="empty">Waiting for data.</p>
+        <ul id="source-list" class="items" hidden></ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

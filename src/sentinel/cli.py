@@ -24,6 +24,7 @@ from sentinel import __version__
 from sentinel.collectors.network import NetworkCollector
 from sentinel.collectors.processes import ProcessCollector
 from sentinel.collectors.system import SystemCollector
+from sentinel.dashboard import serve_dashboard
 from sentinel.detection.engine import DEFAULT_RULES, DetectionEngine
 from sentinel.detection.models import Detection
 from sentinel.detection.sigma import SigmaRuleLoader
@@ -125,7 +126,22 @@ def build_parser() -> argparse.ArgumentParser:
         default=20,
         help="maximum number of alerts to show (default: 20)",
     )
+    dashboard = subparsers.add_parser("dashboard", help="open the local telemetry dashboard")
+    dashboard.add_argument(
+        "--database",
+        type=Path,
+        default=Path("data") / "sentinel.db",
+        help="SQLite database to read (default: data/sentinel.db)",
+    )
+    dashboard.add_argument("--port", type=tcp_port, default=8766, help="loopback port (default: 8766)")
     return parser
+
+
+def tcp_port(value: str) -> int:
+    port = positive_integer(value)
+    if port > 65535:
+        raise argparse.ArgumentTypeError("must be a TCP port between 1 and 65535")
+    return port
 
 
 def positive_integer(value: str) -> int:
@@ -147,6 +163,8 @@ def positive_float(value: str) -> float:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.command == "dashboard":
+        return serve_dashboard(args.database, args.port)
     configure_logging(verbose=args.verbose)
 
     handlers = {
