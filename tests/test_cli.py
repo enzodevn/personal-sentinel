@@ -86,7 +86,10 @@ def test_status_command_shows_health(monkeypatch, capsys, tmp_path) -> None:
     assert "SENTINEL SYSTEM STATUS" in output
     assert "TEST-HOST" in output
     assert "HEALTHY" in output
-    assert "Not enabled" in output
+    assert any(
+        line.startswith("Security Engine") and line.endswith(": Runs during monitor")
+        for line in output.splitlines()
+    )
 
 
 def test_processes_command_accepts_limit(monkeypatch, capsys, tmp_path) -> None:

@@ -189,7 +189,7 @@ def show_status() -> int:
         ("Storage", _percent(snapshot.disk_percent)),
         ("Processes", _value(snapshot.process_count)),
         ("Active network connections", _value(established_connections)),
-        ("Security Engine", "Not enabled"),
+        ("Security Engine", "Runs during monitor"),
         ("Monitoring", "Manual"),
         ("Status", health),
     ]
